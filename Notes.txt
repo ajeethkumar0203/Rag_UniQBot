@@ -1,0 +1,44 @@
+
+python -m venv venv (Virtual Enviroment)
+
+.\venv\Scripts\Activate.ps1 - To activate the Enviroment 
+
+env - Python projects to store environment variables
+
+pip install python-dotenv langchain langchain-core langchain-google-genai
+
+pip install langchain-community - Document reader packages
+
+pip install langchain-text-splitters - Split the words
+
+pip install pypdf - 
+
+pip install langchain_huggingface - for embedding the documents
+
+pip install faiss-cpu - Faiss to Store the data in databases
+
+
+from langchain_google_genai import ChatGoogleGenerativeAI - llm
+
+from langchain_core.prompts import ChatPromptTemplate - using for system prompt
+
+from langchain_core.runnables import RunnablePassthrough - pass the user input directly to Prompt
+
+from langchain_core.output_parsers import StrOutputParser - only string output
+
+
+step 1 - loading
+
+step 2 - splitting
+
+step 3 - chunks
+
+step 4 - embedding
+
+step 5 - vector db
+
+step 6 - retiever
+
+step 7 -llm , prompt , chain method
+
+step 8 - method

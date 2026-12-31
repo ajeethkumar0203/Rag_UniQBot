@@ -1,0 +1,381 @@
+GENERATIVE AI (GENAI) - BEGINNER LEARNING DOCUMENT
+
+Purpose
+
+This document introduces Generative Artificial Intelligence (GenAI) in
+beginner-friendly language. It is suitable as a sample TXT knowledge
+file for experimenting with a Retrieval-Augmented Generation (RAG)
+application.
+
+1. WHAT IS ARTIFICIAL INTELLIGENCE?
+
+Artificial Intelligence (AI) is a field of computer science focused on
+building computer systems that perform tasks that normally require human
+intelligence. Examples include recognizing images, understanding
+language, making predictions, and helping people make decisions.
+
+Examples: - A navigation application suggesting a route. - An email
+service detecting spam. - A phone recognizing a face. - A chatbot
+answering questions.
+
+2. WHAT IS GENERATIVE AI?
+
+Generative AI is a type of AI that creates new content based on patterns
+learned from data. It can generate text, images, audio, video, and code.
+
+Examples: - Writing an email draft. - Summarizing a long document. -
+Creating an image from a text description. - Explaining a Python
+error. - Generating sample code.
+
+Traditional AI often classifies, predicts, or identifies information.
+Generative AI focuses on producing new content. The categories can
+overlap.
+
+3. WHAT IS A LARGE LANGUAGE MODEL?
+
+A Large Language Model (LLM) is an AI model trained on large amounts of
+text so it can process and generate human language.
+
+An LLM can: - Answer questions. - Summarize documents. - Translate
+text. - Explain concepts. - Draft content. - Help with programming.
+
+An LLM does not automatically know every private document, current
+event, or fact. Its answer can be incomplete or incorrect, so important
+answers should be checked against reliable sources.
+
+4. HOW DOES AN LLM GENERATE TEXT?
+
+Many language models generate text by predicting a likely next token
+based on the context they have received.
+
+A token is a piece of text. It may be a whole word, part of a word,
+punctuation, or another text unit. Tokenization is the process of
+converting text into tokens.
+
+A simplified process: 1. The input text is tokenized. 2. Tokens are
+converted into numerical representations. 3. The model processes the
+representations and their relationships. 4. The model predicts output
+tokens. 5. The output tokens are converted back into readable text.
+
+The model generates a response step by step. This is a simplified
+overview; actual model architectures and serving systems can be more
+complex.
+
+5. WHAT IS A PROMPT?
+
+A prompt is the input or instruction provided to an AI model. It tells
+the model what task to perform and may include context, examples, and
+formatting requirements.
+
+Example of a vague prompt: “Tell me about Python.”
+
+Example of a clearer prompt: “Act as a beginner Python tutor. Explain
+Python variables in simple English. Give three short code examples and
+show their outputs.”
+
+A useful prompt often includes: - Role: the perspective the model should
+take. - Task: what the model should do. - Context: background
+information needed for the task. - Format: how the answer should be
+organized. - Tone: the style of communication. - Constraints: limits or
+requirements.
+
+6. WHAT IS A SYSTEM MESSAGE?
+
+A system message provides high-level instructions that guide how an AI
+assistant should behave during a conversation. For example, it may ask
+the assistant to act as a patient Python tutor and explain concepts step
+by step.
+
+A user message contains the user’s request or question. An assistant
+message contains the model’s response.
+
+The exact roles and priority rules depend on the model or platform being
+used. A system instruction does not guarantee that every response will
+be correct.
+
+7. WHAT IS A CHATBOT?
+
+A chatbot is an application that communicates with a user through
+messages. An AI chatbot sends the conversation and relevant instructions
+to a language model, then displays the model’s response.
+
+A simple chatbot workflow: 1. Receive a question from the user. 2.
+Prepare the prompt and conversation context. 3. Send the request to an
+AI model. 4. Receive the model response. 5. Display the response to the
+user.
+
+Conversation history can help the model understand follow-up questions.
+Applications should manage history carefully, because long histories can
+increase token usage and may contain private information.
+
+8. WHAT IS AN API?
+
+API means Application Programming Interface. An API defines how one
+software application can communicate with another.
+
+For example, a Python application can call a model provider’s API to
+send a prompt and receive a generated answer.
+
+A typical API workflow: 1. Create or obtain an API key from the
+provider. 2. Keep the key in a secure location. 3. Install the required
+Python package. 4. Create a client or model object. 5. Send a request.
+6. Handle the response and possible errors.
+
+An API key is a secret credential. Do not publish it in source code,
+screenshots, public repositories, or shared documents.
+
+9. WHAT IS GEMINI?
+
+Gemini is Google’s family of generative AI models. Developers can
+experiment with supported models in Google AI Studio and use an API to
+connect supported models to applications.
+
+A typical Python project may use: - Python for application logic. - A
+Gemini API key for authentication. - A supported Gemini model name. - A
+provider SDK or LangChain integration. - A .env file for local
+configuration.
+
+Model names, free-tier availability, pricing, and request limits can
+change. Check Google’s official documentation and AI Studio for the
+current details before selecting a model.
+
+10. WHAT IS LANGCHAIN?
+
+LangChain is a framework that helps developers build applications
+powered by language models. It provides reusable components and
+integrations for prompts, models, document loaders, output parsing,
+retrieval, and other workflows.
+
+Common concepts: - Model: the language model used to generate
+responses. - Prompt template: a reusable structure for model
+instructions. - Output parser: converts model output into a desired
+format. - Document loader: loads content from a source such as a text or
+PDF file. - Text splitter: divides long documents into smaller pieces. -
+Retriever: finds relevant document pieces for a query.
+
+LangChain packages and import paths can change between versions. Follow
+the documentation for the installed version.
+
+11. WHAT IS RAG?
+
+RAG stands for Retrieval-Augmented Generation. It is a design pattern
+that lets an application retrieve relevant information from an external
+knowledge source and provide that information to an LLM as context.
+
+RAG is useful when an application needs to answer questions using
+specific documents, such as product manuals, policies, study notes, or
+internal knowledge articles.
+
+A simplified RAG workflow: 1. Load source documents. 2. Split documents
+into smaller chunks. 3. Convert chunks into embeddings. 4. Store
+embeddings and related text in a searchable vector store. 5. Receive a
+user’s question. 6. Convert the question into an embedding. 7. Retrieve
+relevant chunks. 8. Add the retrieved text to the model prompt. 9. Ask
+the LLM to generate an answer using the supplied context.
+
+RAG does not retrain the language model. It supplies relevant
+information at question-answering time. RAG can improve grounding, but
+it does not guarantee that every answer will be correct.
+
+12. WHAT ARE DOCUMENT LOADERS?
+
+A document loader reads content from a data source and returns it in a
+form that an application can process.
+
+Examples of sources: - TXT files. - PDF files. - Word documents. - Web
+pages. - CSV files.
+
+A loader may also provide metadata such as a source file name or page
+number. The available metadata depends on the loader.
+
+13. WHAT IS TEXT CHUNKING?
+
+Text chunking means splitting a large document into smaller sections
+called chunks. Retrieval systems often work with chunks because a
+complete book or large document may be too long to send to a model for
+every question.
+
+Chunk size is the approximate amount of text in each chunk. Chunk
+overlap is the amount of text repeated between neighboring chunks.
+
+Example: - Chunk 1: sentences 1 to 5. - Chunk 2: sentences 5 to 9. -
+Chunk 3: sentences 9 to 13.
+
+Overlap can help preserve context across boundaries. Very small chunks
+may lose useful context. Very large chunks may contain unrelated
+content. The best settings depend on the documents and questions.
+
+14. WHAT ARE EMBEDDINGS?
+
+An embedding is a numerical representation of data, such as text.
+Embedding models map text into vectors so that a system can compare
+semantic similarity.
+
+For example, the sentences “How do I reset my password?” and “I forgot
+my login password” use different words but have related meanings. Their
+embeddings may be close in vector space.
+
+Embeddings are used in semantic search, recommendation systems,
+clustering, and RAG retrieval.
+
+15. WHAT IS A VECTOR DATABASE?
+
+A vector database stores vectors and supports similarity search. A RAG
+application can store document embeddings along with the corresponding
+text and metadata.
+
+Examples of vector search tools and databases include Chroma, FAISS,
+Pinecone, and Weaviate. Their features, hosting models, and setup
+requirements differ.
+
+A vector database is not the LLM. It helps find relevant information;
+the LLM uses the retrieved information to generate a response.
+
+16. WHAT IS A RETRIEVER?
+
+A retriever is a component that searches a collection of documents and
+returns items relevant to a query.
+
+A similarity retriever commonly compares the query embedding with stored
+document embeddings. Other retrieval methods may use keywords, filters,
+hybrid search, or reranking.
+
+The quality of retrieved content strongly affects the quality of a RAG
+answer. If the right information is not retrieved, the model may not be
+able to answer accurately from the documents.
+
+17. WHAT IS HALLUCINATION?
+
+In generative AI, a hallucination is an answer that sounds confident but
+contains information that is false, unsupported, or invented.
+
+Ways to reduce the risk: - Provide relevant source material. - Ask the
+model to state when the answer is not in the context. - Request
+citations or source references where available. - Use clear prompts. -
+Verify important facts independently. - Evaluate the application with
+realistic test questions.
+
+No single technique completely removes hallucinations.
+
+18. WHAT IS A .ENV FILE?
+
+A .env file is commonly used during local development to store
+configuration values as environment variables.
+
+Example .env file:
+
+GEMINI_API_KEY=replace_with_your_secret_key
+GEMINI_MODEL=replace_with_a_supported_model_name
+
+Python can load these values with the python-dotenv package:
+
+    from dotenv import load_dotenv
+    import os
+
+    load_dotenv()
+    api_key = os.getenv("GEMINI_API_KEY")
+    model_name = os.getenv("GEMINI_MODEL")
+
+Keep .env out of public version-control repositories. Add it to
+.gitignore. Do not put real secrets in sample documents or tutorials.
+
+19. WHAT IS A PYTHON VIRTUAL ENVIRONMENT?
+
+A virtual environment is an isolated Python environment for a project.
+It helps keep that project’s installed packages separate from packages
+used by other projects.
+
+On Windows, create one with:
+
+    python -m venv venv
+
+Activate it in PowerShell with:
+
+    .\venv\Scripts\Activate.ps1
+
+Install a package with:
+
+    pip install package-name
+
+Deactivate it with:
+
+    deactivate
+
+A separate environment for each project helps reduce dependency
+conflicts.
+
+20. EXAMPLE GENAI PROJECT STRUCTURE
+
+A small document-question-answering project might use this structure:
+
+    genai_rag_project/
+        app.py
+        document_loader.py
+        text_splitter.py
+        embedding_generator.py
+        vector_store.py
+        retriever.py
+        rag_pipeline.py
+        prompt_template.py
+        documents/
+            genai_notes.txt
+        .env
+        .gitignore
+        requirements.txt
+
+Possible responsibilities: - app.py: user interface or application entry
+point. - document_loader.py: load source documents. - text_splitter.py:
+divide documents into chunks. - embedding_generator.py: create
+embeddings. - vector_store.py: store and search vectors. - retriever.py:
+retrieve relevant chunks. - rag_pipeline.py: connect retrieval and
+generation. - prompt_template.py: define reusable instructions.
+
+This is an example structure, not a mandatory standard. Small projects
+can combine several responsibilities in fewer files.
+
+21. RESPONSIBLE AND SAFE USE OF GENAI
+
+When building GenAI applications: - Do not expose API keys or
+passwords. - Do not upload private documents without permission. - Tell
+users when they are interacting with AI where appropriate. - Check
+generated answers before using them for important decisions. - Respect
+copyright and data-protection requirements. - Add access controls for
+private knowledge sources. - Log only the information needed, and
+protect stored logs. - Test for incorrect answers, prompt injection, and
+unexpected inputs.
+
+22. GLOSSARY
+
+AI: Artificial Intelligence. GenAI: Generative Artificial Intelligence.
+LLM: Large Language Model. Prompt: Input or instruction sent to a model.
+Token: A unit of text processed by a language model. Tokenization:
+Converting text into tokens. Embedding: Numerical representation of
+data. Vector: An ordered collection of numbers. Vector database: A
+system for storing and searching vectors. RAG: Retrieval-Augmented
+Generation. Chunk: A smaller section of a document. Retriever: A
+component that finds relevant information. Hallucination: Generated
+content that is false or unsupported. API: Application Programming
+Interface. API key: A secret credential used to authenticate an API
+request. SDK: Software Development Kit. Environment variable: A
+configuration value available to a process.
+
+23. BEGINNER REVIEW QUESTIONS
+
+1.  What does GenAI mean?
+2.  What is the difference between an AI model and a chatbot
+    application?
+3.  What is a prompt?
+4.  What is the purpose of a system message?
+5.  What does an API allow two applications to do?
+6.  What is an embedding?
+7.  Why does a RAG system split documents into chunks?
+8.  What is the purpose of a vector database?
+9.  What does a retriever return?
+10. Does RAG retrain the LLM?
+11. What is a hallucination?
+12. Why should an API key be kept secret?
+13. What is the purpose of a Python virtual environment?
+14. What information can a document loader provide?
+15. Why should important AI-generated answers be verified?
+
+END OF DOCUMENT
