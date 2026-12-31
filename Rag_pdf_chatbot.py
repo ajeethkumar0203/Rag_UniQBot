@@ -16,7 +16,7 @@ txt = TextLoader(
     "Documents/generative_ai_beginner_guide.txt",
     encoding="utf-8"
 )
-docs = pdf.load() + txt.load()
+docs = pdf.load() + txt.load() 
 
 Splitter = RecursiveCharacterTextSplitter(    
         separators=["/n/n","/n"," ",""],
