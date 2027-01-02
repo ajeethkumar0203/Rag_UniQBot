@@ -42,3 +42,6 @@ step 6 - retiever
 step 7 -llm , prompt , chain method
 
 step 8 - method
+
+Step 9 - Call the method backend to frontend.
+

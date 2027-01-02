@@ -1,8 +1,8 @@
 import streamlit as st
-from Rag_pdf_frontend import chat
+from Rag_pdf_backend import chat
 
 
-st.title("UniQ Bot for AI and Python")
+st.title("UniQ Bot ")
 
 if "history" not in st.session_state:
     st.session_state.history = []

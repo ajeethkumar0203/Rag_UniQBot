@@ -42,11 +42,30 @@ Give the answer in 5 bullet points.""")
 
 chain = ( { "context": retriever, "question": RunnablePassthrough()}| prompt | llm | StrOutputParser())
 
-def chat(question:str):
+#def chatbot(question:str):
+    #response = chain.invoke(question)
+    #print( "\nQ : ", question)
+    #print( "\nA : ", response)
+
+#request =input(print(" Ask me anything..."))
+#chatbot(request)
+
+
+def chat(question: str):
+
     response = chain.invoke(question)
-    print( "\nQ : ", question)
-    print( "\nA : ", response)
 
-request =input(print(" Ask me anything..."))
-chat(request)
+    return response
 
+def chatbot(history, question):
+
+    # Your RAG logic here
+
+    response = chain.invoke({
+        "question": question
+    })
+
+    history.append(("human", question))
+    history.append(("ai", response))
+
+    return response
